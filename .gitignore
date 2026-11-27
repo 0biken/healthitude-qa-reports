@@ -1,6 +1,6 @@
-# Only the QA reports are tracked
-*.mp4
-playwright/
-manual-run-2026-11-25/scripts/
+# Dependencies are restored with `npm install`
+node_modules/
+playwright/playwright-report/
 .playwright-cli/
+manual-run-2026-11-25/upl/
 ~$*
