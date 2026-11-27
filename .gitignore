@@ -1,0 +1,6 @@
+# Only the QA reports are tracked
+*.mp4
+playwright/
+manual-run-2026-11-25/scripts/
+.playwright-cli/
+~$*

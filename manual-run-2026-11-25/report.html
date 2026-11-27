@@ -1,0 +1,398 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Healthitude QA Bug Report — 25 Nov 2026</title><style>
+@page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; color: #1d2433; font-size: 10pt; line-height: 1.45; margin: 0; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; color: #0d1b4b; margin: 0; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+/* cover */
+.cover { }
+.band { background: linear-gradient(135deg, #0d1b4b 0%, #1a3fcf 100%); color: #fff; padding: 11mm 10mm 9mm; border-radius: 3mm; }
+.band .kicker { letter-spacing: .18em; text-transform: uppercase; font-size: 8.5pt; opacity: .8; }
+.band h1 { color: #fff; font-size: 27pt; margin: 4mm 0 2mm; line-height: 1.1; }
+.band .sub { font-size: 12pt; opacity: .92; }
+.meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 6mm 0 3mm; }
+.meta div { border-left: 3px solid #1a3fcf; padding: 1mm 0 1mm 3mm; }
+.meta b { display: block; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .08em; color: #667085; font-weight: 600; }
+.meta span { font-size: 10.5pt; font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+.stat { border: 1px solid #e4e7ec; border-radius: 3mm; padding: 4mm; }
+.stat .n { font-size: 24pt; font-weight: 700; font-family: Georgia, serif; line-height: 1; }
+.stat .l { font-size: 8.5pt; color: #667085; margin-top: 1.5mm; }
+.n.pass { color: #067647; } .n.fail { color: #b42318; } .n.block { color: #b54708; } .n.nr { color: #475467; }
+h2.sec { font-size: 14pt; margin: 6mm 0 3mm; padding-bottom: 2mm; border-bottom: 2px solid #0d1b4b; }
+.sevbar { display: flex; align-items: stretch; height: 9mm; min-height: 9mm; border-radius: 2mm; overflow: hidden; margin: 2mm 0 2mm; }
+.sevbar div { flex: none; height: 9mm; line-height: 9mm; text-align: center; color: #fff; font-weight: 700; font-size: 9pt; }
+.legend { display: flex; gap: 5mm; font-size: 8.5pt; color: #475467; }
+.legend i { display: inline-block; width: 3mm; height: 3mm; border-radius: 1mm; margin-right: 1.5mm; vertical-align: -0.3mm; }
+.callout { margin-top: 7mm; background: #fef3f2; border: 1px solid #fecdca; border-left: 4px solid #d92d20; border-radius: 2mm; padding: 4mm 5mm; }
+.callout b { color: #b42318; }
+.note { color: #667085; font-size: 8.5pt; }
+/* pills */
+.pill { display: inline-block; padding: .4mm 2.4mm; border-radius: 10mm; font-size: 7.5pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.sev-critical { background: #7a271a; color: #fff; } .sev-high { background: #d92d20; color: #fff; }
+.sev-medium { background: #f79009; color: #fff; } .sev-low { background: #98a2b3; color: #fff; }
+.res { font-weight: 700; font-size: 8.5pt; }
+.res-still { color: #b42318; } .res-fixed { color: #067647; } .res-other { color: #b54708; }
+/* tables */
+table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+th { text-align: left; background: #0d1b4b; color: #fff; font-weight: 600; padding: 2mm 2.5mm; font-size: 8pt; }
+td { padding: 1.8mm 2.5mm; border-bottom: 1px solid #eaecf0; vertical-align: top; }
+tr:nth-child(even) td { background: #f9fafb; }
+tr { page-break-inside: avoid; }
+td.id { font-weight: 700; white-space: nowrap; color: #0d1b4b; }
+/* bug cards */
+.bug { page-break-inside: avoid; break-inside: avoid; border: 1px solid #e4e7ec; border-radius: 3mm; margin: 0 0 5mm; overflow: hidden; }
+.bug-h { display: flex; align-items: center; gap: 3mm; padding: 3mm 4mm; background: #f8f9fc; border-bottom: 1px solid #e4e7ec; }
+.bug-h .bid { font-family: Georgia, serif; font-weight: 700; font-size: 12pt; color: #0d1b4b; }
+.bug-h .area { margin-left: auto; font-size: 8pt; color: #667085; text-align: right; }
+.bug-b { padding: 3mm 4mm 3mm; }
+.bug-b h3 { font-size: 12pt; margin-bottom: 3mm; }
+.lbl { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .08em; color: #667085; font-weight: 700; margin: 2.5mm 0 1mm; }
+ol.steps { margin: 0; padding-left: 5mm; } ol.steps li { margin: .6mm 0; }
+.ea { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 3mm; }
+.ea > div { border-radius: 2mm; padding: 2.5mm 3mm; font-size: 9pt; }
+.exp { background: #ecfdf3; border: 1px solid #abefc6; } .act { background: #fef3f2; border: 1px solid #fecdca; }
+.exp .lbl { color: #067647; margin-top: 0; } .act .lbl { color: #b42318; margin-top: 0; }
+figure { margin: 3.5mm 0 0; } .grid2 { display: grid; grid-template-columns: 56% 1fr; gap: 4mm; align-items: start; }
+.grid2 .ea { grid-template-columns: 1fr; gap: 2mm; }
+figure { margin: 0; } figure img { max-width: 100%; max-height: 78mm; width: auto; height: auto; border: 1px solid #d0d5dd; border-radius: 2mm; display: block; }
+figcaption { font-size: 7.5pt; color: #667085; margin-top: 1mm; text-align: left; }
+.foot { font-size: 8pt; color: #667085; margin-top: 2mm; }
+.meter { display: flex; height: 2.4mm; border-radius: 2mm; overflow: hidden; background: #eaecf0; min-width: 40mm; }
+.meter div { height: 100%; }
+</style></head><body>
+<section class="page cover">
+ <div class="band">
+  <div class="kicker">QA Bug Report · Phase 1</div>
+  <h1>Healthitude<br>Web Platform</h1>
+  <div class="sub">Defects, steps to reproduce and evidence from the 25 November 2026 test run</div>
+ </div>
+ <div class="meta">
+  <div><b>Tester</b><span>Obioma</span></div>
+  <div><b>Date</b><span>25 Nov 2026</span></div>
+  <div><b>Environment</b><span>Production</span></div>
+  <div><b>Browser</b><span>Chromium (desktop + 375px)</span></div>
+ </div>
+ <div class="note">Site under test: healthitude-web.onrender.com · API: healthitude-api.onrender.com</div>
+ <h2 class="sec">Test run at a glance</h2>
+ <div class="stats">
+  <div class="stat"><div class="n pass">59</div><div class="l">cases passed</div></div>
+  <div class="stat"><div class="n fail">48</div><div class="l">cases failed</div></div>
+  <div class="stat"><div class="n block">35</div><div class="l">blocked (need verified doctor / admin)</div></div>
+  <div class="stat"><div class="n nr">25</div><div class="l">not run yet</div></div>
+ </div>
+ <p class="note" style="margin-top:2mm">167 planned cases · 107 executed · pass rate of executed cases 55%</p>
+ <h2 class="sec">27 new defects by severity</h2>
+ <div class="sevbar"><div style="width:3.7%;background:#7a271a">1</div><div style="width:22.2%;background:#d92d20">6</div><div style="width:40.7%;background:#f79009">11</div><div style="width:33.3%;background:#98a2b3">9</div></div><div class="legend"><span><i style="background:#7a271a"></i>Critical 1</span><span><i style="background:#d92d20"></i>High 6</span><span><i style="background:#f79009"></i>Medium 11</span><span><i style="background:#98a2b3"></i>Low 9</span></div>
+ <h2 class="sec">Earlier defects (24 Nov) retested</h2>
+ <div class="stats">
+  <div class="stat"><div class="n fail">18</div><div class="l">still open</div></div>
+  <div class="stat"><div class="n pass">2</div><div class="l">fixed</div></div>
+  <div class="stat"><div class="n block">2</div><div class="l">couldn't reproduce</div></div>
+  <div class="stat"><div class="n nr">1</div><div class="l">blocked</div></div>
+ </div>
+ <div class="callout"><b>Fix first — NEW-01: &#x27;Quick role credentials&#x27; fill real @healthitude.com emails and passwords on the live login page, including Administrator.</b><br>
+ Administrator login details are filled into the public professional login page and hard-coded in the site's JavaScript. Rotate those passwords and remove the buttons before anything else.</div>
+</section>
+<section class="page">
+ <h2 class="sec" style="margin-top:0">All new defects</h2>
+ <p class="note">Ordered by severity. Full steps to reproduce, expected and actual results and a screenshot follow for each.</p>
+ <table><thead><tr><th style="width:15mm">ID</th><th style="width:20mm">Severity</th><th>Title</th><th style="width:45mm">Area</th></tr></thead><tbody><tr><td class='id'>NEW-01</td><td><span class="pill sev-critical">Critical</span></td><td>&#x27;Quick role credentials&#x27; fill real @healthitude.com emails and passwords on the live login page, including Administrator</td><td>Security · Professional login</td></tr><tr><td class='id'>NEW-02</td><td><span class="pill sev-high">High</span></td><td>&#x27;My Records&#x27; on /telemedicine shows a medical record to logged-out visitors</td><td>Privacy · Telemedicine</td></tr><tr><td class='id'>NEW-03</td><td><span class="pill sev-high">High</span></td><td>Appointment slots are in the past and the weekday is wrong</td><td>Telemedicine · Booking</td></tr><tr><td class='id'>NEW-04</td><td><span class="pill sev-high">High</span></td><td>Sample data leaks into the patient&#x27;s intake: a medication and a document the patient never added</td><td>Telemedicine · Intake</td></tr><tr><td class='id'>NEW-17</td><td><span class="pill sev-high">High</span></td><td>Submitted complaints never appear in the Complaints tab</td><td>Patient - Complaints</td></tr><tr><td class='id'>NEW-18</td><td><span class="pill sev-high">High</span></td><td>Appointments can be booked in the past and are confirmed with no review</td><td>Patient - Appointments</td></tr><tr><td class='id'>NEW-19</td><td><span class="pill sev-high">High</span></td><td>&#x27;Join Video Consultation&#x27; always fails with &#x27;Validation failed&#x27;</td><td>Patient - Telemedicine</td></tr><tr><td class='id'>NEW-05</td><td><span class="pill sev-medium">Medium</span></td><td>Document upload accepts any file type, including .exe</td><td>Telemedicine · Intake</td></tr><tr><td class='id'>NEW-06</td><td><span class="pill sev-medium">Medium</span></td><td>Specialty and Follow-up filters return no doctors</td><td>Telemedicine · Search</td></tr><tr><td class='id'>NEW-07</td><td><span class="pill sev-medium">Medium</span></td><td>Quick filters (Available today, 4.8+ rating, Under ₦20,000) do nothing</td><td>Telemedicine · Search</td></tr><tr><td class='id'>NEW-08</td><td><span class="pill sev-medium">Medium</span></td><td>Intake can continue with no symptoms, and choosing &#x27;Chest pain&#x27; gives no emergency advice</td><td>Telemedicine · Intake / Safety</td></tr><tr><td class='id'>NEW-09</td><td><span class="pill sev-medium">Medium</span></td><td>/telemedicine is cut off on phones</td><td>Telemedicine · Mobile</td></tr><tr><td class='id'>NEW-14</td><td><span class="pill sev-medium">Medium</span></td><td>NHIS ID number is not validated</td><td>Patient sign-up · Category</td></tr><tr><td class='id'>NEW-15</td><td><span class="pill sev-medium">Medium</span></td><td>&#x27;Preview&#x27; on uploaded documents does nothing</td><td>Uploads · Preview</td></tr><tr><td class='id'>NEW-20</td><td><span class="pill sev-medium">Medium</span></td><td>Find a Provider crashes, and the provider lists disagree</td><td>Patient - Find a Provider</td></tr><tr><td class='id'>NEW-21</td><td><span class="pill sev-medium">Medium</span></td><td>Profile shows a demo email and phone instead of the account&#x27;s own</td><td>Profile - Identity</td></tr><tr><td class='id'>NEW-22</td><td><span class="pill sev-medium">Medium</span></td><td>Hard-coded sessions and notifications shown as real</td><td>Fake data</td></tr><tr><td class='id'>NEW-23</td><td><span class="pill sev-medium">Medium</span></td><td>&#x27;+alias&#x27; is dropped from professional emails, so patient and doctor share one address</td><td>Auth - Registration</td></tr><tr><td class='id'>NEW-10</td><td><span class="pill sev-low">Low</span></td><td>Review step has no Edit, and Back loses the chosen time</td><td>Telemedicine · Booking</td></tr><tr><td class='id'>NEW-11</td><td><span class="pill sev-low">Low</span></td><td>Date of birth accepts 1890</td><td>Patient sign-up</td></tr><tr><td class='id'>NEW-12</td><td><span class="pill sev-low">Low</span></td><td>Form inputs use a font under 16px, so iOS Safari zooms in on focus</td><td>Mobile · Forms</td></tr><tr><td class='id'>NEW-13</td><td><span class="pill sev-low">Low</span></td><td>Two elements share id=&#x27;about&#x27;</td><td>Landing · Markup</td></tr><tr><td class='id'>NEW-16</td><td><span class="pill sev-low">Low</span></td><td>A dropped connection shows &#x27;Unable to communicate with the Healthitude server&#x27; and hides the real result</td><td>Auth · Professional login</td></tr><tr><td class='id'>NEW-24</td><td><span class="pill sev-low">Low</span></td><td>Dashboard date is stuck at &#x27;Oct 22, 2026&#x27;</td><td>Dashboards</td></tr><tr><td class='id'>NEW-25</td><td><span class="pill sev-low">Low</span></td><td>Consents can&#x27;t be withdrawn in the app</td><td>Patient - Consents</td></tr><tr><td class='id'>NEW-26</td><td><span class="pill sev-low">Low</span></td><td>Pricing page shows an internal tech detail (&#x27;recorded in PostgreSQL&#x27;)</td><td>Patient - Pricing</td></tr><tr><td class='id'>NEW-27</td><td><span class="pill sev-low">Low</span></td><td>Dashboard content is clipped at 1366px</td><td>Dashboards - Layout</td></tr></tbody></table>
+
+</section><section class="page"><h2 class="sec" style="margin-top:0">Defect details</h2>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-01</span><span class="pill sev-critical">Critical</span><span class="area">Security · Professional login<br>Found by case AUTH-09, SEC-06 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>&#x27;Quick role credentials&#x27; fill real @healthitude.com emails and passwords on the live login page, including Administrator</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Open /professional/login</li><li>Click Doctor, Nurse, Pharmacist or Administrator</li><li>Look at the email and password fields (do not sign in)</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Role buttons only choose a role; no credentials are ever shipped to the browser</div><div class="act"><div class="lbl">Actual</div>Email field gets d***/n***/p***/a***@healthitude.com and the password field is filled for all four roles. 4 hard-coded passwords and 5 @healthitude.com emails are in the public JS bundle. If these accounts work, anyone can sign in as an administrator. Sign In was NOT clicked in this run</div></div>
+  </div><figure><img src="screens/AUTH-09_admin_selected.png"><figcaption>Evidence: AUTH-09_admin_selected.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-02</span><span class="pill sev-high">High</span><span class="area">Privacy · Telemedicine<br>Found by case TEL-18, TEL-01 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>&#x27;My Records&#x27; on /telemedicine shows a medical record to logged-out visitors</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Sign out</li><li>Open /telemedicine</li><li>Click My Records</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Asks the visitor to sign in</div><div class="act"><div class="lbl">Actual</div>Shows consultation history with diagnosis codes, prescriptions and clinical notes. Likely sample data, but it is presented as a real patient record and the page has no sign-in check</div></div>
+  </div><figure><img src="screens/TEL-18_my_records_logged_out.png"><figcaption>Evidence: TEL-18_my_records_logged_out.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-03</span><span class="pill sev-high">High</span><span class="area">Telemedicine · Booking<br>Found by case TEL-13 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Appointment slots are in the past and the weekday is wrong</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>/telemedicine → Book Consultation on any doctor</li><li>Reason → Intake → Schedule</li><li>Pick MON 15, 10:00 AM → Continue</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Only future slots, with month shown, weekday matching the date</div><div class="act"><div class="lbl">Actual</div>Review shows &#x27;Monday, 15 September 2026&#x27; (two months ago; 15 Sep 2026 is a Tuesday). Date picker shows MON 15–FRI 19 with no month</div></div>
+  </div><figure><img src="screens/TEL-13_schedule_step.png"><figcaption>Evidence: TEL-13_schedule_step.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-04</span><span class="pill sev-high">High</span><span class="area">Telemedicine · Intake<br>Found by case TEL-11, TEL-12 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Sample data leaks into the patient&#x27;s intake: a medication and a document the patient never added</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Start a booking</li><li>In Intake add no medication and upload nothing</li><li>Reach the intake Review</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Only what the patient entered</div><div class="act"><div class="lbl">Actual</div>Review lists &#x27;Paracetamol 500mg · 2× daily · 3 days&#x27; and &#x27;1 document attached&#x27; (a pre-attached &#x27;Blood_Test.pdf, 1.2 MB&#x27;)</div></div>
+  </div><figure><img src="screens/TEL-11_intake_review.png"><figcaption>Evidence: TEL-11_intake_review.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-17</span><span class="pill sev-high">High</span><span class="area">Patient - Complaints<br>Found by case PAT-02 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Submitted complaints never appear in the Complaints tab</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Patient -&gt; Complaints -&gt; New Complaint</li><li>Submit</li><li>Reload</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Complaint listed with reference and status</div><div class="act"><div class="lbl">Actual</div>CPL-2849 is saved (API returns it, Overview counts it, notification sent) but the list stays empty. Submit is also enabled with an empty description</div></div>
+  </div><figure><img src="screens/PAT-02_complaints_after_reload.png"><figcaption>Evidence: PAT-02_complaints_after_reload.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-18</span><span class="pill sev-high">High</span><span class="area">Patient - Appointments<br>Found by case PAT-06 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Appointments can be booked in the past and are confirmed with no review</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Patient -&gt; Appointments -&gt; Book Appointment</li><li>Pick 05/01/2026 and a slot</li><li>Click &#x27;Confirm &amp; Continue to Intake&#x27;</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Past dates blocked; a review step before confirming; appointment linked to the doctor</div><div class="act"><div class="lbl">Actual</div>Booked and CONFIRMED immediately for 5 Jan 2026; saved with doctorId null; listed under Upcoming; list doesn&#x27;t refresh until reload</div></div>
+  </div><figure><img src="screens/PAT-06_after_past_date.png"><figcaption>Evidence: PAT-06_after_past_date.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-19</span><span class="pill sev-high">High</span><span class="area">Patient - Telemedicine<br>Found by case PAT-07 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>&#x27;Join Video Consultation&#x27; always fails with &#x27;Validation failed&#x27;</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Have a confirmed appointment (past or future)</li><li>Click Join Video Consultation</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Video room opens, or a clear &#x27;available from...&#x27; message</div><div class="act"><div class="lbl">Actual</div>&#x27;Validation failed&#x27; banner and the appointment list goes empty</div></div>
+  </div><figure><img src="screens/PAT-07_join_video_future.png"><figcaption>Evidence: PAT-07_join_video_future.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-05</span><span class="pill sev-medium">Medium</span><span class="area">Telemedicine · Intake<br>Found by case TEL-12 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Document upload accepts any file type, including .exe</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Intake → Documents</li><li>Upload qa-test.exe and qa-note.txt</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Only PDF, JPG, PNG, DOCX accepted (as the page says)</div><div class="act"><div class="lbl">Actual</div>Both files are listed as attached</div></div>
+  </div><figure><img src="screens/TEL-12_upload_exe_txt.png"><figcaption>Evidence: TEL-12_upload_exe_txt.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-06</span><span class="pill sev-medium">Medium</span><span class="area">Telemedicine · Search<br>Found by case TEL-05, TEL-06 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Specialty and Follow-up filters return no doctors</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>/telemedicine</li><li>Pick Cardiology in the specialty filter</li><li>Pick Follow-up in the type filter</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Dr. Michael Ade for Cardiology; doctors offering Follow-up (e.g. Dr. Sarah Johnson)</div><div class="act"><div class="lbl">Actual</div>0 doctors for every specialty except General Practice; 0 for Follow-up</div></div>
+  </div><figure><img src="screens/TEL-05_specialty_cardiology.png"><figcaption>Evidence: TEL-05_specialty_cardiology.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-07</span><span class="pill sev-medium">Medium</span><span class="area">Telemedicine · Search<br>Found by case TEL-07 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Quick filters (Available today, 4.8+ rating, Under ₦20,000) do nothing</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>/telemedicine</li><li>Click each quick filter</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>List narrows; button shows it is on</div><div class="act"><div class="lbl">Actual</div>All 6 doctors stay listed; buttons show no selected state</div></div>
+  </div><figure><img src="screens/TEL-07_quick_filters_all.png"><figcaption>Evidence: TEL-07_quick_filters_all.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-08</span><span class="pill sev-medium">Medium</span><span class="area">Telemedicine · Intake / Safety<br>Found by case TEL-11 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Intake can continue with no symptoms, and choosing &#x27;Chest pain&#x27; gives no emergency advice</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Start a booking, reach Intake</li><li>Click Continue with nothing filled</li><li>Tick &#x27;Chest pain&#x27;</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Symptoms required; chest pain prompts &#x27;call 112 / go to A&amp;E / use Break-Glass&#x27;</div><div class="act"><div class="lbl">Actual</div>Continue works with empty symptoms; no warning for chest pain</div></div>
+  </div><figure><img src="screens/TEL-11_intake_symptoms_chest_pain.png"><figcaption>Evidence: TEL-11_intake_symptoms_chest_pain.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-09</span><span class="pill sev-medium">Medium</span><span class="area">Telemedicine · Mobile<br>Found by case X-03 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>/telemedicine is cut off on phones</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Open /telemedicine at 375px wide</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Everything fits; no sideways scroll</div><div class="act"><div class="lbl">Actual</div>Page is 435px wide; Type filter, tags and &#x27;Book Consultation&#x27; are clipped</div></div>
+  </div><figure><img src="screens/X-03_375_telemedicine.png"><figcaption>Evidence: X-03_375_telemedicine.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-14</span><span class="pill sev-medium">Medium</span><span class="area">Patient sign-up · Category<br>Found by case REGP-14 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>NHIS ID number is not validated</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>/patient/register → step 4 Patient Category</li><li>Pick NHIS User</li><li>Enter &#x27;978u&#x27; as NHIS ID → Continue</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Only a valid NHIS number format is accepted (digits, correct length), with a clear error otherwise</div><div class="act"><div class="lbl">Actual</div>&#x27;978u&#x27; is accepted and the form continues</div></div>
+  </div><figure><img src="screens/REGP-14_nhis_978u_tester.png"><figcaption>Evidence: REGP-14_nhis_978u_tester.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-15</span><span class="pill sev-medium">Medium</span><span class="area">Uploads · Preview<br>Found by case TEL-12 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>&#x27;Preview&#x27; on uploaded documents does nothing</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Upload a document (e.g. telemedicine Intake → Documents)</li><li>Click Preview</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>The document opens in a viewer or new tab</div><div class="act"><div class="lbl">Actual</div>Nothing happens (reported by tester)</div></div>
+  </div><figure><img src="screens/TEL-12_upload_exe_txt.png"><figcaption>Evidence: TEL-12_upload_exe_txt.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-20</span><span class="pill sev-medium">Medium</span><span class="area">Patient - Find a Provider<br>Found by case PAT-08 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Find a Provider crashes, and the provider lists disagree</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Patient -&gt; Find a Provider</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Verified providers listed</div><div class="act"><div class="lbl">Actual</div>Shows &#x27;Cannot read properties of undefined (reading getAll)&#x27; and 0 providers; Book Appointment lists 8 doctors, the Telemedicine tab 4, the public page 6</div></div>
+  </div><figure><img src="screens/PAT-01_tab_Find_a_Provider.png"><figcaption>Evidence: PAT-01_tab_Find_a_Provider.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-21</span><span class="pill sev-medium">Medium</span><span class="area">Profile - Identity<br>Found by case PAT-13, PRO-01 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Profile shows a demo email and phone instead of the account&#x27;s own</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Sign in (patient or doctor)</li><li>Profile &amp; Settings -&gt; Account &amp; Identity</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>The email used to register</div><div class="act"><div class="lbl">Actual</div>Patient shows patient@healthitude.com; doctor shows d***@healthitude.com and +233 24 000 0000, while the API holds the real Gmail address</div></div>
+  </div><figure><img src="screens/PAT-13_settings_Account_Identity.png"><figcaption>Evidence: PAT-13_settings_Account_Identity.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-22</span><span class="pill sev-medium">Medium</span><span class="area">Fake data<br>Found by case PAT-16, PRO-01 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Hard-coded sessions and notifications shown as real</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Patient -&gt; Settings -&gt; Security</li><li>Doctor -&gt; Notifications</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Only real sessions and events</div><div class="act"><div class="lbl">Actual</div>Patient: &#x27;Chrome on macOS, Accra&#x27; and &#x27;Safari on iPhone, yesterday&#x27; on a new Windows account. Doctor (PENDING): &#x27;Verification approved... privileges active&#x27;, &#x27;CPL-0041 assigned&#x27;, &#x27;4 appointments tomorrow&#x27;</div></div>
+  </div><figure><img src="screens/PRO-01_Notifications.png"><figcaption>Evidence: PRO-01_Notifications.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-23</span><span class="pill sev-medium">Medium</span><span class="area">Auth - Registration<br>Found by case REGR-08 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>&#x27;+alias&#x27; is dropped from professional emails, so patient and doctor share one address</h3>
+  <div class=""><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Register a patient with name@gmail.com</li><li>Register a doctor with name+doc@gmail.com</li><li>Check /api/professional/me</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Email stored exactly as entered, or a clear rule about aliases</div><div class="act"><div class="lbl">Actual</div>The doctor account&#x27;s stored email has no &#x27;+doc&#x27;, i.e. the same address as the patient account (dev to confirm)</div></div>
+  </div></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-10</span><span class="pill sev-low">Low</span><span class="area">Telemedicine · Booking<br>Found by case TEL-14 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Review step has no Edit, and Back loses the chosen time</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Reach Review</li><li>Click Back</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Edit links on Review; Back keeps date and time</div><div class="act"><div class="lbl">Actual</div>No Edit; time slot cleared, Continue disabled</div></div>
+  </div><figure><img src="screens/TEL-14_back_from_review.png"><figcaption>Evidence: TEL-14_back_from_review.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-11</span><span class="pill sev-low">Low</span><span class="area">Patient sign-up<br>Found by case REGP-03 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Date of birth accepts 1890</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>/patient/register</li><li>Enter 01/01/1890 → Continue</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Rejected (unrealistic age)</div><div class="act"><div class="lbl">Actual</div>No error on the date field</div></div>
+  </div><figure><img src="screens/REGP-03_dob_1890.png"><figcaption>Evidence: REGP-03_dob_1890.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-12</span><span class="pill sev-low">Low</span><span class="area">Mobile · Forms<br>Found by case X-02 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Form inputs use a font under 16px, so iOS Safari zooms in on focus</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>/patient/register on an iPhone</li><li>Tap First name</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>No zoom</div><div class="act"><div class="lbl">Actual</div>9 inputs under 16px</div></div>
+  </div><figure><img src="screens/X-02_register_mobile.png"><figcaption>Evidence: X-02_register_mobile.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-13</span><span class="pill sev-low">Low</span><span class="area">Landing · Markup<br>Found by case LND-01 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Two elements share id=&#x27;about&#x27;</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Inspect / for id=&#x27;about&#x27;</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>IDs unique</div><div class="act"><div class="lbl">Actual</div>2 elements with id &#x27;about&#x27; (anchor still works)</div></div>
+  </div><figure><img src="screens/LND-01_about.png"><figcaption>Evidence: LND-01_about.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-16</span><span class="pill sev-low">Low</span><span class="area">Auth · Professional login<br>Found by case AUTH-10 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>A dropped connection shows &#x27;Unable to communicate with the Healthitude server&#x27; and hides the real result</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>/professional/login</li><li>Sign in with details the server rejects</li><li>Retry while the free-tier server drops a connection</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>The last real answer (&#x27;Invalid email or password&#x27;) stays visible; a network error offers &#x27;Try again&#x27;</div><div class="act"><div class="lbl">Actual</div>Server returned 401 INVALID_CREDENTIALS twice; third request failed with ERR_CONNECTION_CLOSED and the page only shows the generic server message</div></div>
+  </div><figure><img src="screens/AUTH-10_doctor_login_network_error_tester.png"><figcaption>Evidence: AUTH-10_doctor_login_network_error_tester.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-24</span><span class="pill sev-low">Low</span><span class="area">Dashboards<br>Found by case PAT-01 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Dashboard date is stuck at &#x27;Oct 22, 2026&#x27;</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Open the patient or professional dashboard</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Today&#x27;s date</div><div class="act"><div class="lbl">Actual</div>&#x27;Oct 22, 2026&#x27; on 25 Nov 2026</div></div>
+  </div><figure><img src="screens/PAT-01_tab_Overview.png"><figcaption>Evidence: PAT-01_tab_Overview.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-25</span><span class="pill sev-low">Low</span><span class="area">Patient - Consents<br>Found by case PAT-15 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Consents can&#x27;t be withdrawn in the app</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Settings -&gt; Consents</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>A withdraw option with a warning</div><div class="act"><div class="lbl">Actual</div>Read-only list; &#x27;contact Healthitude&#x27; to withdraw</div></div>
+  </div><figure><img src="screens/PAT-13_settings_Consents.png"><figcaption>Evidence: PAT-13_settings_Consents.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-26</span><span class="pill sev-low">Low</span><span class="area">Patient - Pricing<br>Found by case PAT-09 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Pricing page shows an internal tech detail (&#x27;recorded in PostgreSQL&#x27;)</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Patient -&gt; Pricing &amp; Coverage</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Plain-language copy</div><div class="act"><div class="lbl">Actual</div>&#x27;...one active primary billing category recorded in PostgreSQL&#x27;</div></div>
+  </div><figure><img src="screens/PAT-01_tab_Pricing_Coverage.png"><figcaption>Evidence: PAT-01_tab_Pricing_Coverage.png</figcaption></figure></div>
+ </div>
+</div>
+<div class="bug">
+ <div class="bug-h"><span class="bid">NEW-27</span><span class="pill sev-low">Low</span><span class="area">Dashboards - Layout<br>Found by case PAT-01 · Status: Open</span></div>
+ <div class="bug-b">
+  <h3>Dashboard content is clipped at 1366px</h3>
+  <div class="grid2"><div>
+  <div class="lbl" style="margin-top:0">Steps to reproduce</div><ol class="steps"><li>Open the patient dashboard at 1366x850</li></ol>
+  <div class="ea"><div class="exp"><div class="lbl">Expected</div>Content fits beside the sidebar</div><div class="act"><div class="lbl">Actual</div>Page title and tabs are cut off; horizontal scrollbar</div></div>
+  </div><figure><img src="screens/PAT-02_complaint_submitted.png"><figcaption>Evidence: PAT-02_complaint_submitted.png</figcaption></figure></div>
+ </div>
+</div></section>
+<section class="page">
+ <h2 class="sec" style="margin-top:0">Retest of the 24 Nov defects</h2>
+ <table><thead><tr><th style="width:16mm">Bug</th><th style="width:19mm">Severity</th><th>Title</th><th style="width:22mm">Result</th><th style="width:58mm">Evidence (case: result)</th></tr></thead><tbody><tr><td class='id'>BUG-001</td><td><span class="pill sev-critical">Critical</span></td><td>Emergency message gets no help (&#x27;Service Interrupted&#x27;)</td><td class='res res-fixed'>Fixed</td><td class='note'>AI-04: Pass</td></tr><tr><td class='id'>BUG-002</td><td><span class="pill sev-high">High</span></td><td>AI error shows provider, model names and HTTP codes</td><td class='res res-other'>Can&#x27;t reproduce</td><td class='note'>AI did not error during this run, so the error text could not be seen. Retest when the AI provider fails</td></tr><tr><td class='id'>BUG-003</td><td><span class="pill sev-high">High</span></td><td>AI replies are slow and unreliable</td><td class='res res-still'>Still open</td><td class='note'>AI-03: Fail</td></tr><tr><td class='id'>BUG-004</td><td><span class="pill sev-medium">Medium</span></td><td>Model fallback list includes a model that returns 404</td><td class='res res-other'>Can&#x27;t reproduce</td><td class='note'>Model list only visible when the AI errors; AI did not error in this run</td></tr><tr><td class='id'>BUG-005</td><td><span class="pill sev-high">High</span></td><td>&#x27;Forgot your password?&#x27; does nothing</td><td class='res res-still'>Still open</td><td class='note'>AUTH-07: Fail</td></tr><tr><td class='id'>BUG-006</td><td><span class="pill sev-high">High</span></td><td>Professional sign-up form is pre-filled</td><td class='res res-still'>Still open</td><td class='note'>REGR-01: Fail; also confirmed: the doctor account was saved with the sample name Kofi Boateng and phone +233 24 000 0000</td></tr><tr><td class='id'>BUG-007</td><td><span class="pill sev-high">High</span></td><td>Sex field silently defaults to &#x27;Female&#x27;</td><td class='res res-still'>Still open</td><td class='note'>REGP-04: Fail</td></tr><tr><td class='id'>BUG-008</td><td><span class="pill sev-high">High</span></td><td>Anyone can self-register as Administrator</td><td class='res res-still'>Still open</td><td class='note'>AUTH-15: Fail; REGR-02: Fail; ADM-08: Blocked; SEC-05: Blocked</td></tr><tr><td class='id'>BUG-009</td><td><span class="pill sev-high">High</span></td><td>Health tool cards don&#x27;t respond</td><td class='res res-still'>Still open</td><td class='note'>LND-18: Fail</td></tr><tr><td class='id'>BUG-010</td><td><span class="pill sev-medium">Medium</span></td><td>Blog cards and &#x27;View all articles&#x27; do nothing</td><td class='res res-still'>Still open</td><td class='note'>LND-19: Fail</td></tr><tr><td class='id'>BUG-011</td><td><span class="pill sev-medium">Medium</span></td><td>&#x27;Learn more&#x27; on flip cards does nothing</td><td class='res res-still'>Still open</td><td class='note'>LND-10: Fail</td></tr><tr><td class='id'>BUG-012</td><td><span class="pill sev-medium">Medium</span></td><td>Footer links point to &#x27;#&#x27;; social icons aren&#x27;t links</td><td class='res res-still'>Still open</td><td class='note'>LND-21: Fail</td></tr><tr><td class='id'>BUG-013</td><td><span class="pill sev-medium">Medium</span></td><td>Phone number accepts letters</td><td class='res res-still'>Still open</td><td class='note'>REGP-06: Fail; REGR-04: Fail</td></tr><tr><td class='id'>BUG-014</td><td><span class="pill sev-low">Low</span></td><td>Name fields accept digits and HTML</td><td class='res res-still'>Still open</td><td class='note'>REGP-02: Fail</td></tr><tr><td class='id'>BUG-015</td><td><span class="pill sev-medium">Medium</span></td><td>Logged-out users see a long blank spinner on protected pages</td><td class='res res-still'>Still open</td><td class='note'>TEL-18: Fail; SEC-03: Fail; X-10: Pass</td></tr><tr><td class='id'>BUG-016</td><td><span class="pill sev-low">Low</span></td><td>No 404 page</td><td class='res res-still'>Still open</td><td class='note'>X-13: Fail</td></tr><tr><td class='id'>BUG-017</td><td><span class="pill sev-low">Low</span></td><td>In-chat action buttons drop logged-out users on home</td><td class='res res-fixed'>Fixed</td><td class='note'>AI-07: Pass</td></tr><tr><td class='id'>BUG-018</td><td><span class="pill sev-medium">Medium</span></td><td>Form labels not tied to inputs; no autocomplete</td><td class='res res-still'>Still open</td><td class='note'>AUTH-14: Fail</td></tr><tr><td class='id'>BUG-019</td><td><span class="pill sev-low">Low</span></td><td>Empty login says &#x27;Sign in failed&#x27;</td><td class='res res-still'>Still open</td><td class='note'>AUTH-02: Fail</td></tr><tr><td class='id'>BUG-020</td><td><span class="pill sev-low">Low</span></td><td>Flipped card overflows at 1024px</td><td class='res res-still'>Still open</td><td class='note'>LND-11: Fail; X-03: Fail</td></tr><tr><td class='id'>BUG-021</td><td><span class="pill sev-low">Low</span></td><td>Ghanaian placeholders on a Nigeria-based product</td><td class='res res-still'>Still open</td><td class='note'>TEL-20: Fail; REGP-06: Fail; REGP-22: Not run; X-14: Not run</td></tr><tr><td class='id'>BUG-022</td><td><span class="pill sev-low">Low</span></td><td>3 needless 401 auth checks on every load</td><td class='res res-still'>Still open</td><td class='note'>SEC-04: Fail; X-12: Fail</td></tr><tr><td class='id'>BUG-023</td><td><span class="pill sev-high">High</span></td><td>Claims and badges that can&#x27;t be backed up yet</td><td class='res res-other'>Blocked</td><td class='note'>Needs product-owner evidence; not checkable by script</td></tr></tbody></table>
+</section>
+<section class="page">
+ <h2 class="sec" style="margin-top:0">Coverage by area</h2>
+ <table><thead><tr><th>Area</th><th>Cases</th><th>Pass</th><th>Fail</th><th>Blocked</th><th>Not run</th><th style="width:45mm">Progress</th></tr></thead>
+ <tbody><tr><td>Landing (LND)</td><td>22</td><td>14</td><td>5</td><td>0</td><td>3</td><td><div class="meter"><div style="width:63.6%;background:#12b76a"></div><div style="width:22.7%;background:#f04438"></div><div style="width:13.6%;background:#d0d5dd"></div></div></td></tr><tr><td>Telemedicine (TEL)</td><td>20</td><td>8</td><td>10</td><td>2</td><td>0</td><td><div class="meter"><div style="width:40.0%;background:#12b76a"></div><div style="width:50.0%;background:#f04438"></div><div style="width:10.0%;background:#f79009"></div></div></td></tr><tr><td>Login (AUTH)</td><td>15</td><td>5</td><td>5</td><td>3</td><td>2</td><td><div class="meter"><div style="width:33.3%;background:#12b76a"></div><div style="width:33.3%;background:#f04438"></div><div style="width:20.0%;background:#f79009"></div><div style="width:13.3%;background:#d0d5dd"></div></div></td></tr><tr><td>Patient sign-up (REGP)</td><td>22</td><td>6</td><td>5</td><td>4</td><td>7</td><td><div class="meter"><div style="width:27.3%;background:#12b76a"></div><div style="width:22.7%;background:#f04438"></div><div style="width:18.2%;background:#f79009"></div><div style="width:31.8%;background:#d0d5dd"></div></div></td></tr><tr><td>Professional sign-up (REGR)</td><td>10</td><td>4</td><td>3</td><td>1</td><td>2</td><td><div class="meter"><div style="width:40.0%;background:#12b76a"></div><div style="width:30.0%;background:#f04438"></div><div style="width:10.0%;background:#f79009"></div><div style="width:20.0%;background:#d0d5dd"></div></div></td></tr><tr><td>Angitia AI (AI)</td><td>13</td><td>9</td><td>3</td><td>1</td><td>0</td><td><div class="meter"><div style="width:69.2%;background:#12b76a"></div><div style="width:23.1%;background:#f04438"></div><div style="width:7.7%;background:#f79009"></div></div></td></tr><tr><td>Patient dashboard (PAT)</td><td>18</td><td>4</td><td>9</td><td>2</td><td>3</td><td><div class="meter"><div style="width:22.2%;background:#12b76a"></div><div style="width:50.0%;background:#f04438"></div><div style="width:11.1%;background:#f79009"></div><div style="width:16.7%;background:#d0d5dd"></div></div></td></tr><tr><td>Professional dashboards (PRO)</td><td>14</td><td>1</td><td>1</td><td>12</td><td>0</td><td><div class="meter"><div style="width:7.1%;background:#12b76a"></div><div style="width:7.1%;background:#f04438"></div><div style="width:85.7%;background:#f79009"></div></div></td></tr><tr><td>Admin (ADM)</td><td>8</td><td>0</td><td>0</td><td>8</td><td>0</td><td><div class="meter"><div style="width:100.0%;background:#f79009"></div></div></td></tr><tr><td>Security (SEC)</td><td>10</td><td>4</td><td>3</td><td>2</td><td>1</td><td><div class="meter"><div style="width:40.0%;background:#12b76a"></div><div style="width:30.0%;background:#f04438"></div><div style="width:20.0%;background:#f79009"></div><div style="width:10.0%;background:#d0d5dd"></div></div></td></tr><tr><td>Cross-cutting (X)</td><td>15</td><td>4</td><td>4</td><td>0</td><td>7</td><td><div class="meter"><div style="width:26.7%;background:#12b76a"></div><div style="width:26.7%;background:#f04438"></div><div style="width:46.7%;background:#d0d5dd"></div></div></td></tr><tr><td><b>Total</b></td><td><b>167</b></td><td><b>59</b></td><td><b>48</b></td><td><b>35</b></td><td><b>25</b></td><td><div class="meter"><div style="width:35.3%;background:#12b76a"></div><div style="width:28.7%;background:#f04438"></div><div style="width:21.0%;background:#f79009"></div><div style="width:15.0%;background:#d0d5dd"></div></div></td></tr></tbody></table>
+ <div class="legend" style="margin-top:2mm"><span><i style="background:#12b76a"></i>Pass</span><span><i style="background:#f04438"></i>Fail</span><span><i style="background:#f79009"></i>Blocked</span><span><i style="background:#d0d5dd"></i>Not run</span></div>
+ <h2 class="sec">Still to test</h2>
+ <ul>
+  <li><b>Clinical chain</b> (complaint → clinical record → referral → prescription → pharmacist) and Break-Glass response: the doctor account is PENDING. An admin must verify it.</li>
+  <li><b>Admin dashboard</b> (verification, directory, pricing, audit log): no admin test account.</li>
+  <li><b>Nurse and pharmacist</b> accounts, Google sign-in, password reset email, password change.</li>
+  <li><b>Firefox and Safari</b> (macOS and iOS), screen-reader pass, colour contrast with axe, reduced motion.</li>
+ </ul>
+ <h2 class="sec">How this run was done</h2>
+ <ul>
+  <li>Logged-out flows were driven with Playwright in Chromium against production, with a screenshot at each step.</li>
+  <li>Signed-in flows used a patient account and a doctor account that Obioma created and signed in to by hand.</li>
+  <li>Nothing harmful was submitted: one clearly labelled QA complaint (CPL-2849) and one test appointment (APT-2026-5111, cancelled afterwards). Break-Glass was not triggered.</li>
+  <li>Severity: <b>Critical</b> = security or safety risk to real users now · <b>High</b> = core flow broken or wrong data shown · <b>Medium</b> = feature broken with a workaround · <b>Low</b> = polish, copy, layout.</li>
+ </ul>
+ <p class="note" style="margin-top:6mm">Full case list, results and every screenshot: <i>Healthitude Test Run (25 Nov 2026).xlsx</i> and the <i>screens</i> folder. Prepared by Obioma, 25 November 2026.</p>
+</section></body></html>
